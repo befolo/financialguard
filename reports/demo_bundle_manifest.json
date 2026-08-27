@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-08-27T13:27:46+00:00",
+  "random_seed": 42,
+  "model_used": "xgboost",
+  "model_artifact": "models/fraud_model.ubj",
+  "total_rows_scored": 6362604,
+  "top_risk_rows": 200,
+  "threshold_curve_points": 99,
+  "transaction_sample_rows": 49998,
+  "transaction_sample_fraud_rows": 8197,
+  "anonymization": {
+    "method": "sha256_truncated",
+    "hash_length_hex_chars": 16,
+    "salted": false,
+    "note": "Bundle de demonstration public, regenere a l'identique a chaque execution -- voir docstring du script pour la justification (pas de sel, contrairement au hachage applicatif reel decrit dans docs/security.md)."
+  },
+  "total_size_mb": 2.4295530319213867,
+  "duration_seconds": 90.88526809999894
+}

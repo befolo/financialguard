@@ -1,0 +1,101 @@
+{
+  "run_id": "df437199-2652-462b-ab29-9e2bd17f956f",
+  "pipeline_version": "0.1.0",
+  "source_sha256": "1311df01fbd6a14f94e62ee6ae466d2fa264c3885b5e3152cdc35bd5940183bd",
+  "started_at_utc": "2026-08-27T12:49:13+00:00",
+  "finished_at_utc": "2026-08-27T12:51:17+00:00",
+  "total_duration_seconds": 123.7006648999959,
+  "input_rows": 6362620,
+  "silver_rows": 6362604,
+  "quarantine_rows": 16,
+  "duplicate_rows_dropped": 0,
+  "row_balance_check_passed": true,
+  "rule_failure_summary": {
+    "SCHEMA_002": {
+      "severity": "ERROR",
+      "description": "Valeur numerique/entiere non convertible",
+      "failed": 0,
+      "evaluated": 6362620,
+      "failure_rate": 0.0
+    },
+    "DOMAIN_001": {
+      "severity": "ERROR",
+      "description": "amount doit etre > 0 et fini",
+      "failed": 16,
+      "evaluated": 6362620,
+      "failure_rate": 2.51468734577894e-06
+    },
+    "DOMAIN_002": {
+      "severity": "ERROR",
+      "description": "type hors du referentiel connu",
+      "failed": 0,
+      "evaluated": 6362620,
+      "failure_rate": 0.0
+    },
+    "DOMAIN_003": {
+      "severity": "ERROR",
+      "description": "step doit etre >= 1",
+      "failed": 0,
+      "evaluated": 6362620,
+      "failure_rate": 0.0
+    },
+    "IDENTITY_001": {
+      "severity": "ERROR",
+      "description": "nameOrig/nameDest vide ou manquant",
+      "failed": 0,
+      "evaluated": 6362620,
+      "failure_rate": 0.0
+    },
+    "SCHEMA_001": {
+      "severity": "ERROR",
+      "description": "Colonnes attendues presentes",
+      "failed": 0,
+      "evaluated": 6362620,
+      "failure_rate": 0.0,
+      "note": "Verifie une fois au niveau du fichier (ingest.py), structurel."
+    },
+    "IDENTITY_002": {
+      "severity": "WARNING",
+      "description": "nameOrig identique a nameDest",
+      "failed": 0,
+      "evaluated": 6362620,
+      "failure_rate": 0.0
+    },
+    "BALANCE_001": {
+      "severity": "WARNING",
+      "description": "Solde origine incoherent (hors tolerance)",
+      "failed": 3779503,
+      "evaluated": 6362620,
+      "failure_rate": 0.5940167729645963
+    },
+    "BALANCE_002": {
+      "severity": "WARNING",
+      "description": "Solde destination incoherent (hors tolerance, comptes suivis)",
+      "failed": 997513,
+      "evaluated": 4045338,
+      "failure_rate": 0.24658335100799983,
+      "note": "Denominateur restreint aux comptes destination suivis (dq_dest_tracked)."
+    },
+    "DUP_001": {
+      "severity": "WARNING",
+      "description": "Empreinte de transaction dupliquee dans le lot",
+      "failed": 0,
+      "evaluated": 6362604,
+      "failure_rate": 0.0,
+      "note": "Denominateur restreint aux lignes admissibles (post-filtrage ERROR)."
+    }
+  },
+  "stage_durations_seconds": {
+    "ingest_rules_route": 65.11976299999515,
+    "feature_engineering": 55.9275204000005,
+    "gold_aggregation": 2.653227599992533
+  },
+  "fingerprint_hash_seconds": 14.985585399990669,
+  "artifacts": {
+    "bronze_path": "E:\\Documents\\PROJET_TEST\\fred\\bancprojet\\financialguard\\data\\bronze",
+    "silver_path": "E:\\Documents\\PROJET_TEST\\fred\\bancprojet\\financialguard\\data\\silver\\transactions.parquet",
+    "quarantine_path": "E:\\Documents\\PROJET_TEST\\fred\\bancprojet\\financialguard\\data\\silver\\quarantine\\quarantine.parquet",
+    "hourly_channel_metrics": "E:\\Documents\\PROJET_TEST\\fred\\bancprojet\\financialguard\\data\\gold\\hourly_channel_metrics.parquet",
+    "data_quality_summary": "E:\\Documents\\PROJET_TEST\\fred\\bancprojet\\financialguard\\data\\gold\\data_quality_summary.parquet"
+  }
+}

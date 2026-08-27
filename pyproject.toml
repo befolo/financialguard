@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "financialguard"
+version = "0.1.0"
+description = "Demonstrateur ETL et detection de fraude bancaire (donnees synthetiques PaySim)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "polars>=1.9",
+  "pyarrow>=17.0",
+  "duckdb>=1.1",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.5",
+  "scikit-learn>=1.5",
+  "xgboost>=2.1",
+  "streamlit>=1.38",
+  "plotly>=5.24",
+  "pyyaml>=6.0",
+  "joblib>=1.4",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/financialguard"]

@@ -1,0 +1,71 @@
+{
+  "feature_columns": [
+    "step",
+    "event_day",
+    "event_hour",
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "origin_balance_gap",
+    "dest_balance_gap",
+    "dq_dest_tracked",
+    "dq_identity_002_ok",
+    "dq_balance_001_ok",
+    "dq_balance_002_ok",
+    "dq_duplicate_found",
+    "amount_log",
+    "amount_to_origin_balance",
+    "origin_drained",
+    "orig_amount_sum_window",
+    "orig_tx_count_window",
+    "new_destination",
+    "type_PAYMENT",
+    "type_TRANSFER",
+    "type_CASH_OUT",
+    "type_CASH_IN",
+    "type_DEBIT",
+    "is_high_amount"
+  ],
+  "n_features": 27,
+  "excluded_features_config": [
+    "isFraud",
+    "isFlaggedFraud",
+    "nameOrig",
+    "nameDest",
+    "transaction_fingerprint"
+  ],
+  "excluded_features_metadata_assumed": [
+    "row_seq",
+    "ingestion_run_id",
+    "source_file",
+    "ingested_at_utc"
+  ],
+  "categorical_encoding": {
+    "column": "type",
+    "method": "one_hot_fixed_vocabulary",
+    "known_types": [
+      "PAYMENT",
+      "TRANSFER",
+      "CASH_OUT",
+      "CASH_IN",
+      "DEBIT"
+    ],
+    "output_columns": [
+      "type_PAYMENT",
+      "type_TRANSFER",
+      "type_CASH_OUT",
+      "type_CASH_IN",
+      "type_DEBIT"
+    ]
+  },
+  "is_high_amount": {
+    "source_column": "amount_log",
+    "quantile": 0.95,
+    "threshold_value": 13.159952673982444,
+    "fitted_on": "train_only"
+  },
+  "target_column": "isFraud",
+  "dtype": "float32"
+}

@@ -1,0 +1,46 @@
+{
+  "generated_at_utc": "2026-08-27T12:49:40+00:00",
+  "input_rows": 6362620,
+  "null_counts": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "amount_quantiles": {
+    "min": 0.0,
+    "p25": 13389.57,
+    "median": 74871.94,
+    "mean": 179861.90354913071,
+    "p75": 208721.4775,
+    "p95": 518634.19649999996,
+    "p99": 1615979.4715999917,
+    "max": 92445516.64
+  },
+  "distinct_name_orig": 6353307,
+  "distinct_name_dest": 2722362,
+  "type_distribution": {
+    "CASH_OUT": 2237500,
+    "TRANSFER": 532909,
+    "CASH_IN": 1399284,
+    "DEBIT": 41432,
+    "PAYMENT": 2151495
+  },
+  "target_distribution_isFraud": {
+    "0": 6354407,
+    "1": 8213
+  },
+  "target_distribution_isFlaggedFraud": {
+    "1": 16,
+    "0": 6362604
+  },
+  "duplicate_fingerprint_rows_in_full_batch": 0,
+  "note": "Profil calcule sur le lot Bronze complet (avant filtrage qualite). duplicate_fingerprint_rows_in_full_batch inclut aussi les eventuelles lignes en erreur ERROR, contrairement au comptage DUP_001 du routage qui ne porte que sur les lignes admissibles."
+}

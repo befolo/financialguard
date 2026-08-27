@@ -1,0 +1,51 @@
+{
+  "method": "temporel_sur_step_non_aleatoire",
+  "step_column": "step",
+  "min_step": 1,
+  "max_step": 743,
+  "n_steps_span": 743,
+  "n_distinct_steps": 743,
+  "requested_fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "rounding_policy": "train_steps=floor(n_steps*train_fraction), val_steps=floor(n_steps*validation_fraction), le reste (residu d'arrondi inclus) va au segment test (dernier, verrouille).",
+  "boundaries": {
+    "train": {
+      "step_start": 1,
+      "step_end": 445
+    },
+    "validation": {
+      "step_start": 446,
+      "step_end": 593
+    },
+    "test": {
+      "step_start": 594,
+      "step_end": 743
+    }
+  },
+  "row_counts": {
+    "total": 6362604,
+    "train": 6010931,
+    "validation": 221565,
+    "test": 130108
+  },
+  "row_fractions_achieved": {
+    "train": 0.9447281333240289,
+    "validation": 0.03482300642944304,
+    "test": 0.020448860246527995
+  },
+  "fraud_row_counts": {
+    "total": 8197,
+    "train": 5001,
+    "validation": 1540,
+    "test": 1656
+  },
+  "fraud_rate": {
+    "train": 0.0008319842633362453,
+    "validation": 0.006950556270169025,
+    "test": 0.01272788760106988
+  },
+  "note": "Le test (dernier segment temporel) n'est jamais utilise pour choisir un seuil, comparer des hyperparametres ou sous-echantillonner -- il est uniquement lu par evaluate.py."
+}

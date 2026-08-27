@@ -1,0 +1,19 @@
+model: xgboost
+artifact: models/fraud_model.ubj
+selected_threshold: 0.44498565793037415
+costs:
+  missed_fraud: 1.0
+  investigation: 0.05
+selection_method: cout exact a chaque point de fonctionnement atteignable (tri des
+  scores + sommes cumulees), pas une grille de seuils echantillonnee
+selected_on: validation
+never_tuned_on: test
+validation_metrics_at_threshold:
+  precision: 1.0
+  recall: 1.0
+  confusion_matrix:
+    tp: 1540
+    fp: 0
+    fn: 0
+    tn: 220025
+  cost_total: 0.0

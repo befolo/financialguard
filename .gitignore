@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+data/interim/
+# reports/*.json et models/* sont volontairement suivis par git : ce sont des
+# artefacts legers (quelques centaines de Ko) lus au demarrage par l'application
+# Streamlit deployee (voir app/components/data.py) -- sans eux l'app plante.
+.env
+*.log
+.streamlit/secrets.toml

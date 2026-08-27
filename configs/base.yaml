@@ -1,0 +1,87 @@
+project:
+  name: financialguard
+  display_name: FinancialGuard
+  timezone: UTC
+  tagline: "Detection de fraude mobile money -- demonstrateur technique sur donnees synthetiques"
+
+data:
+  raw_path: data/raw
+  raw_file: paysim_raw.csv.zip
+  bronze_path: data/bronze
+  silver_path: data/silver
+  gold_path: data/gold
+  demo_path: data/demo
+  partition_column: event_day
+
+quality:
+  absolute_balance_tolerance: 0.01
+  relative_balance_tolerance: 1.0e-9
+  reject_on_unknown_type: true
+  duplicate_strategy: keep_first
+  known_types: ["PAYMENT", "TRANSFER", "CASH_OUT", "CASH_IN", "DEBIT"]
+
+model:
+  random_seed: 42
+  primary_metric: average_precision
+  exclude_features:
+    - isFraud
+    - isFlaggedFraud
+    - nameOrig
+    - nameDest
+    - transaction_fingerprint
+  split:
+    train_fraction: 0.60
+    validation_fraction: 0.20
+    test_fraction: 0.20
+  # Quantile de amount_log (appris sur TRAIN uniquement) au-dela duquel is_high_amount = 1.
+  # Valeur par defaut assumee et documentee (non fournie par la consigne) : 0.95, i.e. les
+  # 5% des transactions au montant log-transforme le plus eleve du train sont marquees.
+  high_amount_quantile: 0.95
+  # Nombre de transactions les plus a risque retenues pour la metrique precision@K (etape evaluate).
+  precision_at_k: 100
+  # Couts par transaction utilises pour choisir le seuil de decision sur VALIDATION uniquement
+  # (cout = cout_fraude_manquee*FN + cout_investigation*FP). Valeurs par defaut assumees et
+  # documentees (non fournies par la consigne) : rater une fraude coute 1.0 (unite de reference),
+  # investiguer un faux positif coute 0.05 (5% du cout d'une fraude manquee) -- un analyste peut
+  # traiter ~20 alertes pour le cout d'une fraude non detectee.
+  costs:
+    missed_fraud: 1.0
+    investigation: 0.05
+  training:
+    time_budget_seconds: 480
+    min_rows_after_sampling: 500000
+    # Hyperparametres XGBoost par defaut, documentes et non issus d'une recherche exhaustive
+    # (hors perimetre de cette mission) : profondeur moderee + regularisation legere par
+    # sous-echantillonnage, adaptes a un jeu tres desequilibre (scale_pos_weight calcule dynamiquement).
+    xgboost:
+      max_depth: 6
+      eta: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      min_child_weight: 1
+      num_boost_round: 300
+      early_stopping_rounds: 30
+    # Marge de securite appliquee au budget de temps lors de l'estimation (calibrage sur un
+    # sous-echantillon) avant de decider un sous-echantillonnage dynamique du train complet.
+    budget_safety_margin: 0.85
+    calibration_rows: 200000
+    calibration_rounds: 50
+
+demo_bundle:
+  maximum_total_size_mb: 50
+  maximum_sample_rows: 50000
+  include_raw_account_ids: false
+  parquet_compression: zstd
+
+currency:
+  label: "unites monetaires simulees"
+  illustrative_fcfa_factor: null
+
+brand:
+  primary: "#1F4E79"
+  accent: "#2E86AB"
+  alert: "#C0392B"
+  success: "#1E8449"
+  background: "#FFFFFF"
+  surface: "#F4F6F8"
+  text: "#1A1A1A"
