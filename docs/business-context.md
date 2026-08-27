@@ -35,7 +35,7 @@ Source : [Business in Cameroon — AFB et MTN lancent le mobile banking](https:/
   money**. PaySim est un simulateur calibre sur des journaux agreges, pas
   un export de transactions.
 - Il ne represente **aucun systeme, aucune decision, aucune donnee
-  d'Afriland First Bank ou de tout autre etablissement**.
+ d'un etablissement**.
 - Les chiffres de fraude PaySim (taux de fraude, montants) sont propres au
   simulateur et ne doivent pas etre lus comme une statistique de fraude
   bancaire reelle au Cameroun ou ailleurs.

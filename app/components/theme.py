@@ -91,7 +91,7 @@ def independence_banner() -> None:
     st.markdown(
         '<div class="fg-banner">Démonstrateur technique indépendant, basé sur des '
         "données publiques synthétiques (PaySim). Ne représente aucun système, "
-        "donnée ou décision réels d'Afriland First Bank ou de toute autre banque.</div>",
+        "donnée ou décision réels d'une banque.</div>",
         unsafe_allow_html=True,
     )
 
